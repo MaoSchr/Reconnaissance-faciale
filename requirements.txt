@@ -1,0 +1,7 @@
+# Dépendances pour titouan.py
+
+numpy
+opencv-python
+imutils
+dlib
+joblib

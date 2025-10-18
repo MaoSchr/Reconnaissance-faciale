@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+numpy
+opencv-python
+imutils
+dlib
+joblib
+scikit-learn
+python-multipart

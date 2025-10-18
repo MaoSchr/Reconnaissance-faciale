@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Face Analyzer</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 1rem; }
+      #preview { max-width: 400px; display:block; margin-top:1rem; }
+      pre { background:#f6f6f6; padding:1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Face Analyzer (upload an image)</h1>
+    <input id="file" type="file" accept="image/*" />
+    <button id="send">Send to backend</button>
+    <img id="preview" src="" alt="preview" />
+    <h2>Result JSON</h2>
+    <pre id="result">No result yet</pre>
+
+    <script>
+      const fileInput = document.getElementById('file')
+      const sendBtn = document.getElementById('send')
+      const preview = document.getElementById('preview')
+      const result = document.getElementById('result')
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0]
+        if (!file) return
+        preview.src = URL.createObjectURL(file)
+      })
+
+      sendBtn.addEventListener('click', async () => {
+        const file = fileInput.files[0]
+        if (!file) return alert('Select an image first')
+
+        const form = new FormData()
+        form.append('image', file, file.name)
+
+        result.textContent = 'Sending...'
+
+        try {
+          const resp = await fetch('http://localhost:8000/analyze', {
+            method: 'POST',
+            body: form,
+          })
+          if (!resp.ok) throw new Error(await resp.text())
+          const json = await resp.json()
+          result.textContent = JSON.stringify(json, null, 2)
+        } catch (err) {
+          result.textContent = 'Error: ' + err.message
+        }
+      })
+    </script>
+  </body>
+ </html>
